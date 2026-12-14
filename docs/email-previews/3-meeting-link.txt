@@ -1,0 +1,17 @@
+Subject: Meeting link — interview on Wednesday, 16 December 2026
+
+Your interview meeting link
+
+Dear Ananya Rao,
+
+Your interviewer has added the meeting link for your online interview.
+
+Date: Wednesday, 16 December 2026
+Time: 11:00 AM – 11:30 AM (IST)
+Meeting link: https://meet.google.com/abc-defg-hij
+
+Join Interview: https://meet.google.com/abc-defg-hij
+
+You can always see the latest details on your booking page: http://localhost:5173/booking#t=SAMPLE-TOKEN
+
+— DATA VIDWAN

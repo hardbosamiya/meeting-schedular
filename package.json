@@ -1,0 +1,29 @@
+{
+  "name": "data-vidwan-recruitment",
+  "version": "0.1.0",
+  "private": true,
+  "description": "DATA VIDWAN internship application and interview scheduling platform",
+  "workspaces": [
+    "shared",
+    "backend",
+    "frontend"
+  ],
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "build:shared": "npm run build -w @dv/shared",
+    "build": "npm run build:shared && npm run build -w @dv/backend && npm run build -w @dv/frontend",
+    "typecheck": "npm run build:shared && npm run typecheck -w @dv/backend && npm run typecheck -w @dv/frontend",
+    "test": "npm run build:shared && npm run test -w @dv/shared && npm run test -w @dv/backend",
+    "dev:backend": "npm run dev -w @dv/backend",
+    "dev:frontend": "npm run dev -w @dv/frontend",
+    "db:setup": "npm run db:setup -w @dv/backend",
+    "admin:create": "npm run admin:create -w @dv/backend",
+    "test:e2e": "playwright test"
+  },
+  "devDependencies": {
+    "@axe-core/playwright": "^4.14.1",
+    "@playwright/test": "^1.66.0"
+  }
+}

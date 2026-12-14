@@ -1,0 +1,9 @@
+Subject: DATA VIDWAN — test email
+
+Email delivery is working
+
+This is a test email from the DATA VIDWAN recruitment system.
+
+It was requested by Administrator on 14/12/2026, 1:10:44 pm IST. If you received it, the Gmail SMTP settings of this deployment are working.
+
+— DATA VIDWAN

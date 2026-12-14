@@ -1,0 +1,24 @@
+Subject: Interview booked — Wednesday, 16 December 2026, 11:00 AM – 11:30 AM
+
+Your interview is booked
+
+Dear Ananya Rao,
+
+Your DATA VIDWAN internship interview has been booked. The details are below.
+
+Please arrive at the office a few minutes before your interview time and bring a copy of your resume.
+
+Booking ID: BK-7KQ4M9XP
+Application ID: DV-3HD8W2QA
+Internship domains: AI/ML, Data Science
+Date: Wednesday, 16 December 2026
+Time: 11:00 AM – 11:30 AM (IST)
+Mode: Offline (in person)
+Office address: Shop no. 15, 3rd floor, 4D Square Mall, Motera, Ahmedabad, Gujarat 380005
+Map: Open in Google Maps (https://www.google.com/maps/search/?api=1&query=Data+Vidwan+4D+Square+Mall+Motera+Ahmedabad)
+
+Manage your booking: http://localhost:5173/booking#t=SAMPLE-TOKEN
+
+You can reschedule once, before your interview starts, using the link above.
+
+— DATA VIDWAN

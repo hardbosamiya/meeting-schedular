@@ -1,0 +1,23 @@
+Subject: Interview booked — Wednesday, 16 December 2026, 11:00 AM – 11:30 AM
+
+Your interview is booked
+
+Dear Ananya Rao,
+
+Your DATA VIDWAN internship interview has been booked. The details are below.
+
+This is an online interview. If the meeting link is not shown yet, you will receive it by email once your interviewer adds it.
+
+Booking ID: BK-7KQ4M9XP
+Application ID: DV-3HD8W2QA
+Internship domains: AI/ML, Data Science
+Date: Wednesday, 16 December 2026
+Time: 11:00 AM – 11:30 AM (IST)
+Mode: Online
+Meeting link: Pending — your interviewer will share it by email before the interview.
+
+Manage your booking: http://localhost:5173/booking#t=SAMPLE-TOKEN
+
+You can reschedule once, before your interview starts, using the link above.
+
+— DATA VIDWAN

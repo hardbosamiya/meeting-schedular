@@ -1,0 +1,15 @@
+Subject: Set up your DATA VIDWAN interviewer account
+
+Your DATA VIDWAN interviewer account
+
+Dear Interviewer One,
+
+An interviewer account has been created for you on the DATA VIDWAN recruitment system. Use the button below to choose your password and sign in.
+
+Sign-in email: interviewer@example.com
+
+Set your password: http://localhost:5173/staff/reset-password#t=SAMPLE
+
+This link is valid for 72 hours and can be used once.
+
+— DATA VIDWAN

@@ -1,0 +1,18 @@
+Subject: Application received — DV-3HD8W2QA
+
+We have received your application
+
+Dear Ananya Rao,
+
+Thank you for applying for an internship with DATA VIDWAN. Your application has been received.
+
+If you have not booked your interview yet, use the button below to choose an interview mode, date and time. Interviews run Monday to Friday and can be booked from tomorrow up to seven days ahead.
+
+Application ID: DV-3HD8W2QA
+Internship domains: AI/ML, Data Science
+
+Book or manage your interview: http://localhost:5173/booking#t=SAMPLE-TOKEN
+
+This link is personal to you. Please do not share it. If it expires, you can request a new one from the website.
+
+— DATA VIDWAN
