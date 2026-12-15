@@ -10,8 +10,9 @@ const SENSITIVE_KEY = /pass(word)?|token|secret|cookie|authorization|resume|sess
 type Meta = Record<string, unknown>;
 
 const EMAIL = /[A-Z0-9._%+-]+@[A-Z0-9.-]+\.[A-Z]{2,}/gi;
-const PHONE = /\+?\d[\d\s-]{8,}\d/g;
-const LONG_TOKEN = /\b[A-Za-z0-9_-]{32,}\b/g;
+const PHONE = /(?<![0-9a-z-])\+?\d[\d\s-]{8,}\d(?![0-9a-z-])/gi;
+// UUIDs (request ids) are kept: they are needed to match a user's error to its log line.
+const LONG_TOKEN = /\b(?![0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}\b)[A-Za-z0-9_-]{32,}\b/g;
 
 /** Remove personal data and token-like strings from free text (e.g. database error messages). */
 export function scrubText(text: string): string {

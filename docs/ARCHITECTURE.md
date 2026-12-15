@@ -3,23 +3,20 @@
 ## Overview
 
 ```
-Browser ──► Vercel project "frontend"  (React + Vite single-page app)
-              │  /api/*  is rewritten (proxied) to ─►  Vercel project "backend"
-              │                                          Express app in ONE serverless function (backend/api/index.ts)
-              │                                          routes → services → Mongoose models
-              │                                                │
-              └─ same-origin, first-party cookies              ├─► MongoDB Atlas (replica set → transactions)
-                                                               │     collections + GridFS bucket for resumes
-                                                               └─► Gmail SMTP via Nodemailer (TLS, port 465)
+Browser ──► ONE Vercel project
+              ├─ website: React single-page app (frontend/dist)
+              ├─ /api/*:  Express app in one function (api/index.ts) ──► MongoDB Atlas + GridFS
+              │                                                     └─► Gmail SMTP (TLS)
+              └─ private daily job (api/maintenance.ts)
 ```
 
 ## Repository layout
 
 ```
 data-vidwan-recruitment/
+  api/         Vercel function entries (Express app, daily maintenance)
   shared/      @dv/shared — constants, Zod schemas, IST date helpers, API types (used by BOTH sides)
   backend/     @dv/backend — Express + Mongoose API
-    api/         Vercel function entry (index.ts exports the Express app)
     src/
       config/      env validation, cached MongoDB connection
       middleware/  security headers, CSRF, CORS, rate limit, validation, errors

@@ -14,8 +14,6 @@ coverage/
 playwright-report/
 test-results/
 
-# Generated empty static output for the backend Vercel project
-backend/public/
 
 # Playwright
 /e2e/.auth/

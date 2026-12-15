@@ -26,6 +26,8 @@ describe('log scrubbing', () => {
     const out = scrubText(msg);
     expect(out).not.toMatch(/asha@example\.com|98765|abcdefghijklmnop/);
     expect(out).toContain('[email]');
+    const requestId = 'f9ea34e9-5312-4111-8222-123456789012';
+    expect(scrubText(`failed ${requestId}`)).toContain(requestId); // needed to trace errors
   });
 });
 

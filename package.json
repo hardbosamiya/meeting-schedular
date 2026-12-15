@@ -2,6 +2,7 @@
   "name": "data-vidwan-recruitment",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "description": "DATA VIDWAN internship application and interview scheduling platform",
   "workspaces": [
     "shared",
@@ -9,12 +10,12 @@
     "frontend"
   ],
   "engines": {
-    "node": ">=22"
+    "node": "24.x"
   },
   "scripts": {
     "build:shared": "npm run build -w @dv/shared",
     "build": "npm run build:shared && npm run build -w @dv/backend && npm run build -w @dv/frontend",
-    "typecheck": "npm run build:shared && npm run typecheck -w @dv/backend && npm run typecheck -w @dv/frontend",
+    "typecheck": "npm run build:shared && npm run typecheck -w @dv/backend && tsc -p api/tsconfig.json && npm run typecheck -w @dv/frontend",
     "test": "npm run build:shared && npm run test -w @dv/shared && npm run test -w @dv/backend",
     "dev:backend": "npm run dev -w @dv/backend",
     "dev:frontend": "npm run dev -w @dv/frontend",

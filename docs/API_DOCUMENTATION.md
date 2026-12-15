@@ -217,5 +217,5 @@ ineligible, interview already started, archive with an upcoming interview, dupli
 | `POST /api/admin/email/test` | `{ to? }` (defaults to the signed-in admin). Sends one logged test email: `{ status, logId, to }`. Rate limit 5 / 10 min. |
 | `POST /api/admin/maintenance/daily` | Runs the daily maintenance now: `{ interruptedEmails, emailsRetried, emailsSent, emailsStillFailing, stoppedForQuota, staleUploadsRemoved }`. |
 
-The same maintenance runs daily at 09:00 IST as a **private** Vercel scheduled function (`backend/api/maintenance.ts`,
-schedule `daily-maintenance` in `backend/vercel.json`). It has no public URL.
+The same maintenance runs daily at 09:00 IST as a **private** Vercel scheduled function (`api/maintenance.ts`,
+schedule `daily-maintenance` in `/vercel.json`). It has no public URL.

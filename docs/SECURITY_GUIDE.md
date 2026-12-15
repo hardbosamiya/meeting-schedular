@@ -23,7 +23,7 @@ How the DATA VIDWAN recruitment system protects candidates, staff and recruitmen
   `Referrer-Policy: no-referrer`, `Cache-Control: no-store`, request IDs. Resumes are served with
   `Content-Security-Policy: default-src 'none'; sandbox` and `Cache-Control: private, no-store`.
 * **Website**: `<meta name="referrer" content="no-referrer">`; booking tokens are removed from the address bar immediately.
-  Production response headers for the website (CSP, HSTS, frame protection) are set in the frontend `vercel.json` (Phase 9).
+  Production response headers for the website (CSP, HSTS, frame protection) are set in `/vercel.json`.
 * **Injection**: every input is parsed by Zod into typed values (unknown keys stripped); JSON bodies with `$` or dotted keys
   are rejected; search text is regex-escaped; Mongoose `strictQuery`. React escapes all output; admin-edited text
   (About, FAQ, legal pages) is rendered as plain text; email HTML escapes every value.
@@ -41,9 +41,7 @@ Uploads 15 / 10 min, applications 10 / 10 min, recovery 5 / 15 min per IP and 3 
 (confirm 20 / 10 min, reschedule 10 / 10 min, general 120 / min), login, password reset, email test and export limits.
 On Vercel the client IP is taken from `x-vercel-forwarded-for` (set by the platform).
 
-> **Deployment note (to confirm in Phase 9):** if the website and the API are deployed as two Vercel projects joined by a
-> rewrite, the API may see the rewrite proxy's address instead of the visitor's. All visitors would then share one
-> rate-limit bucket. Deploying both as one Vercel project avoids this; Phase 9 verifies the chosen setup.
+The website and API are deployed as one Vercel project, so each visitor is limited by their own address.
 
 ## Data integrity
 Partial unique indexes (one active application per email and per phone; one active booking per application),
