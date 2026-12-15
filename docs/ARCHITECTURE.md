@@ -5,16 +5,16 @@
 ```
 Browser ──► ONE Vercel project
               ├─ website: React single-page app (frontend/dist)
-              ├─ /api/*:  Express app in one function (api/index.ts) ──► MongoDB Atlas + GridFS
+              ├─ /api/*:  `backend` service, Express (backend/src/index.ts) ──► MongoDB Atlas + GridFS
               │                                                     └─► Gmail SMTP (TLS)
-              └─ private daily job (api/maintenance.ts)
+              └─ private daily job: `maintenance` service (maintenance/index.ts)
 ```
 
 ## Repository layout
 
 ```
 data-vidwan-recruitment/
-  api/         Vercel function entries (Express app, daily maintenance)
+  maintenance/ private scheduled service (daily email retry and clean-up)
   shared/      @dv/shared — constants, Zod schemas, IST date helpers, API types (used by BOTH sides)
   backend/     @dv/backend — Express + Mongoose API
     src/

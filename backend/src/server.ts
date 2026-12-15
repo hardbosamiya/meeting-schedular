@@ -1,5 +1,5 @@
 /**
- * Local development server. In production the app runs as a Vercel function (api/index.ts).
+ * Local development server. In production the app runs as a Vercel function (src/index.ts).
  * Reads backend/.env if present.
  */
 import { existsSync } from 'node:fs';

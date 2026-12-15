@@ -1,6 +1,6 @@
 /**
- * Private Vercel scheduled function (no public URL): daily email retry and clean-up.
- * Triggered only by Vercel's scheduler — see "schedules" in /vercel.json.
+ * "maintenance" Vercel service: private scheduled function for daily email retries and clean-up.
+ * It has no public route; only Vercel's scheduler can invoke it (see "schedules" in /vercel.json).
  */
 import { handleSchedule } from '@vercel/schedules';
 import { connectDatabase } from '../backend/src/config/db.js';
