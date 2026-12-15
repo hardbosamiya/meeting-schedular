@@ -9,7 +9,7 @@ import { env } from './config/env.js';
 
 /**
  * Builds the Express application. Exported without calling listen(), so the same
- * app runs as a Vercel serverless function (api/index.ts) and locally (server.ts).
+ * app runs as a Vercel function (src/index.ts) and locally (server.ts).
  */
 export function createApp(): Express {
   env(); // fail fast on invalid configuration

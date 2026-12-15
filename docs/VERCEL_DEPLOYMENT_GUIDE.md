@@ -2,9 +2,13 @@
 
 The website and the API deploy together as **one Vercel project** from the repository root:
 
-* `frontend/dist` is served as the website; unknown paths fall back to `index.html`.
-* `api/index.ts` runs the Express API for every `/api/*` request.
-* `api/maintenance.ts` is a private function run daily at 9:00 AM IST (email retries, clean-up).
+It contains three [Vercel services](https://vercel.com/docs/services) (a beta feature), defined in `/vercel.json`:
+
+* `frontend` (public, every path except `/api`): the website; unknown paths fall back to `index.html`.
+* `backend` (public, `/api/*`): the Express API, entry point `backend/src/index.ts`.
+* `maintenance` (internal, no public address): run daily at 9:00 AM IST (email retries, clean-up).
+
+No bindings are needed: the browser calls `/api` on the same domain and no service calls another.
 
 One project means one domain: cookies are first-party, no CORS is needed, and rate limits see each visitor's real IP.
 All settings are in `/vercel.json`; nothing needs editing between deployments.
@@ -35,7 +39,7 @@ Never commit `backend/.env`, and never put real values into `.env.example`.
 
 ## 4. Create the Vercel project
 1. <https://vercel.com/new> → import the repository.
-2. **Root Directory**: leave as the repository root. Framework, build and output settings come from `vercel.json`.
+2. **Root Directory**: leave as the repository root. Build settings come from `vercel.json`; if asked for a Framework Preset, choose **Services**.
 3. Add the environment variables below (Production), then **Deploy**.
 
 | Variable | Value |

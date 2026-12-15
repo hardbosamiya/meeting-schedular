@@ -1,47 +1,70 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "framework": null,
-  "installCommand": "npm ci --include=dev",
-  "buildCommand": "npm run typecheck && npm run build -w @dv/frontend",
-  "build": {
-    "env": {
-      "NODEJS_HELPERS": "0"
+  "services": {
+    "backend": {
+      "root": "backend",
+      "framework": "express",
+      "entrypoint": "src/index.ts",
+      "buildCommand": "cd .. && npm run build:shared && npm run typecheck -w @dv/backend",
+      "functions": {
+        "src/index.ts": {
+          "maxDuration": 30
+        }
+      }
+    },
+    "frontend": {
+      "root": "frontend",
+      "framework": "vite",
+      "buildCommand": "cd .. && npm run build:shared && npm run build -w @dv/frontend",
+      "outputDirectory": "dist",
+      "rewrites": [
+        {
+          "source": "/((?!assets/).*)",
+          "destination": "/index.html"
+        }
+      ]
+    },
+    "maintenance": {
+      "root": "maintenance",
+      "entrypoint": "index.ts",
+      "buildCommand": "cd .. && npm run build:shared && npm run typecheck -w @dv/maintenance",
+      "functions": {
+        "index.ts": {
+          "maxDuration": 120,
+          "experimentalTriggers": [
+            {
+              "type": "schedule/v1beta"
+            }
+          ]
+        }
+      }
     }
   },
-  "outputDirectory": "frontend/dist",
   "regions": [
     "bom1"
   ],
-  "functions": {
-    "api/index.ts": {
-      "maxDuration": 30
+  "rewrites": [
+    {
+      "source": "/api/(.*)",
+      "destination": {
+        "service": "backend"
+      }
     },
-    "api/maintenance.ts": {
-      "maxDuration": 120,
-      "experimentalTriggers": [
-        {
-          "type": "schedule/v1beta"
-        }
-      ]
+    {
+      "source": "/(.*)",
+      "destination": {
+        "service": "frontend"
+      }
     }
-  },
+  ],
   "schedules": {
     "daily-maintenance": {
       "schedule": "0 9 * * *",
       "timezone": "Asia/Kolkata",
-      "function": "api/maintenance"
+      "service": "maintenance",
+      "function": "index"
     }
   },
-  "rewrites": [
-    {
-      "source": "/api/((?!maintenance$).*)",
-      "destination": "/api"
-    },
-    {
-      "source": "/((?!api/|api$|assets/).*)",
-      "destination": "/index.html"
-    }
-  ],
   "headers": [
     {
       "source": "/((?!api/|api$).*)",
