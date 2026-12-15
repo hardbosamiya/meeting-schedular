@@ -1,4 +1,4 @@
-import type { RequestHandler } from 'express';
+import type { Request, RequestHandler } from 'express';
 import helmet from 'helmet';
 import { randomUUID } from 'node:crypto';
 import { CSRF_COOKIE, CSRF_HEADER } from '@dv/shared';
@@ -66,6 +66,24 @@ function allowedOrigins(): Set<string> {
   return new Set(origins);
 }
 
+/**
+ * True when the page that sent the request was served from the same host as this API
+ * (local dev server, production domain or a Vercel preview address). A page on another
+ * site always carries its own Origin, and browsers do not let it change Origin or Host.
+ */
+export function isSameHostOrigin(origin: string, req: Pick<Request, 'get'>): boolean {
+  let url: URL;
+  try {
+    url = new URL(origin);
+  } catch {
+    return false; // e.g. "null" from sandboxed pages
+  }
+  if (isProduction() && url.protocol !== 'https:') return false;
+  const hosts = [req.get('host')];
+  if (process.env.VERCEL) hosts.push(req.get('x-forwarded-host'));
+  return hosts.some((h) => h?.toLowerCase() === url.host);
+}
+
 function csrfCookieOptions() {
   return {
     httpOnly: false, // the SPA must read it to echo it in the header
@@ -86,7 +104,8 @@ export const issueCsrfToken: RequestHandler = (req, res) => {
 
 /**
  * CSRF protection for every state-changing request:
- * 1. If an Origin header is present it must be the website's own origin.
+ * 1. If an Origin header is present it must be the website's own origin: the host this
+ *    request was served from, or an address configured in FRONTEND_URL / CORS_ALLOWED_ORIGINS.
  * 2. Double-submit token: the X-CSRF-Token header must equal the dv_csrf cookie.
  *    A cross-site page can neither read the cookie nor set the custom header.
  */
@@ -96,7 +115,7 @@ export const csrfProtection: RequestHandler = (req, _res, next) => {
     return;
   }
   const origin = req.get('origin');
-  if (origin && !allowedOrigins().has(origin)) {
+  if (origin && !isSameHostOrigin(origin, req) && !allowedOrigins().has(origin)) {
     next(new AppError(403, 'CSRF_FAILED', 'Request origin not allowed.'));
     return;
   }

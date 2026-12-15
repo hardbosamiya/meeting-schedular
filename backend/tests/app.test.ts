@@ -59,6 +59,19 @@ describe('CSRF protection', () => {
     expect(res.body.error.code).toBe('CSRF_FAILED');
   });
 
+  it('accepts the address the site is served from, even if FRONTEND_URL is different', async () => {
+    const { token, cookie } = await getCsrf(app);
+    const send = (host: string, origin: string) =>
+      request(app).post('/api/anything').set('Host', host).set('Origin', origin).set('Cookie', cookie).set(CSRF_HEADER, token).send({});
+    expect((await send('my-site.vercel.app', 'https://my-site.vercel.app')).status).toBe(404); // passed CSRF, reached routing
+    for (const evil of ['https://evil.example.com', 'https://my-site.vercel.app.evil.com', 'https://evil.com/my-site.vercel.app', 'null']) {
+      expect((await send('my-site.vercel.app', evil)).status).toBe(403);
+    }
+    // The same host still needs the CSRF token.
+    const noToken = await request(app).post('/api/anything').set('Host', 'my-site.vercel.app').set('Origin', 'https://my-site.vercel.app').send({});
+    expect(noToken.status).toBe(403);
+  });
+
   it('lets a request with matching cookie and header through (reaches routing)', async () => {
     const { token, cookie } = await getCsrf(app);
     await request(app)
